@@ -1,0 +1,25 @@
+run: x_every22_L1, data dt = 0.22
+parameters: 202,947
+epoch   1/20 | train 3.218e-01 | val 1.002e-01 | 5.5s
+epoch   2/20 | train 7.559e-02 | val 6.156e-02 | 5.4s
+epoch   3/20 | train 5.871e-02 | val 5.388e-02 | 5.4s
+epoch   4/20 | train 4.943e-02 | val 4.337e-02 | 5.4s
+epoch   5/20 | train 4.041e-02 | val 3.492e-02 | 5.4s
+epoch   6/20 | train 3.109e-02 | val 2.732e-02 | 5.5s
+epoch   7/20 | train 2.545e-02 | val 2.325e-02 | 5.7s
+epoch   8/20 | train 2.239e-02 | val 2.153e-02 | 5.8s
+epoch   9/20 | train 2.065e-02 | val 1.990e-02 | 6.0s
+epoch  10/20 | train 1.956e-02 | val 1.906e-02 | 5.8s
+epoch  11/20 | train 1.865e-02 | val 1.815e-02 | 6.5s
+epoch  12/20 | train 1.805e-02 | val 1.763e-02 | 6.3s
+epoch  13/20 | train 1.757e-02 | val 1.786e-02 | 5.8s
+epoch  14/20 | train 1.714e-02 | val 1.718e-02 | 7.4s
+epoch  15/20 | train 1.687e-02 | val 1.687e-02 | 6.5s
+epoch  16/20 | train 1.661e-02 | val 1.636e-02 | 8.4s
+epoch  17/20 | train 1.632e-02 | val 1.626e-02 | 6.8s
+epoch  18/20 | train 1.625e-02 | val 1.632e-02 | 5.9s
+epoch  19/20 | train 1.602e-02 | val 1.759e-02 | 5.8s
+epoch  20/20 | train 1.596e-02 | val 1.581e-02 | 6.2s
+training time: 122.5s
+test one-step relative L2 (all positions):  3.6108e-02
+test one-step relative L2 (last position): 2.4362e-02

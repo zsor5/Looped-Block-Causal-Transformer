@@ -1,0 +1,21 @@
+Here is the plan I wrote down during our meeting today. I've fleshed out a couple minor details.
+
+1. Baseline (unlooped) transformer for Lorenz system:
+    a. Data generation: you can probably find a simple & efficient Python code online
+    b. No encoder/decoder (only 3D observations), only transformer stack
+1.5 Make baseline model either (decreasing time resolution, taking away (y, z) - verify)
+2. Baseline for Kuramoto-Sivashinsky 
+2.5. Add encoder/decoder, go to Kuramoto-Sivashinsky (e.g., 100 points along x-axis) 
+    a. Data generation: same story as Lorenz
+    b. BCAT: 2D patch-based encoder/decoder
+    c. Simpler version: 1D patches (slices of spatial domain -> multiple tokens per timestep) or even simpler, just convolutions on the entire domain
+3. Implement Looped parts (Loss function, one shared block)
+4. Full-scale looped transformer BCAT: new .py script in BCAT repository
+    a. This is only changing the transformer part of the codebase
+
+
+Notes: 
+
+Testing out loss functions ()
+
+

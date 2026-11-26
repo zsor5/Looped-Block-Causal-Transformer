@@ -1,0 +1,87 @@
+RESEARCH PROJECT CONTEXT: LOOPED BCAT
+
+Project goal
+-------------
+I am working on a research project to validate a looped version of BCAT (Block Causal Transformer), a PDE foundation model for fluid dynamics. This is NOT my Reddit GNN project.
+
+Core research question
+----------------------
+Can parameter sharing and recurrent refinement produce a more parameter-efficient BCAT without sacrificing predictive accuracy, while also allowing computational depth to vary at inference time?
+
+Background: BCAT
+----------------
+BCAT is a Transformer-based model for autoregressive prediction of 2D fluid dynamics. Its central architectural/task choices include:
+
+- Block-causal attention: tokens (spatial patches) within the same frame can attend to one another, while future frames are masked to preserve temporal causality.
+- Next-frame prediction: predict all spatial patch tokens for the next frame in parallel, then autoregressively feed the predicted frame forward to predict later frames.
+- Frames are divided into non-overlapping patches. In the paper's example, 128x128 fields with patch size 8 produce a 16x16 grid, or 256 tokens per frame.
+- The backbone uses Transformer components; the paper describes elements such as RMSNorm, query-key normalization, and SwiGLU.
+- BCAT's main novelty is largely its block-causal attention mask and next-frame training/prediction setup, rather than an entirely new Transformer backbone.
+
+Important conceptual distinction:
+"Next-frame prediction" defines WHAT the model predicts. "Looping" defines HOW the model computes its prediction. A looped BCAT can retain the BCAT block-causal mask and next-frame prediction objective.
+
+Background: LoopFormer and looped Transformers
+----------------------------------------------
+A standard Transformer has different learned parameters at each layer:
+  h1 = F_theta1(h0)
+  h2 = F_theta2(h1)
+  h3 = F_theta3(h2)
+
+A looped Transformer repeatedly applies the same block with shared parameters:
+  h1 = F_theta(h0)
+  h2 = F_theta(h1)
+  h3 = F_theta(h2)
+
+The representations change at each iteration even though the block's parameters are shared. Parameter sharing can reduce parameter count, but it does NOT automatically reduce inference compute: running a block 12 times still requires 12 computations.
+
+LoopFormer's relevant idea is to make a looped model usable at different inference depths. It conditions iterative refinement on normalized time t and step size Delta-t, and uses shortcut trajectories and a consistency/self-distillation objective to train shorter routes to approximate the full route. Its broad motivation is to avoid representation collapse or poor behavior when inference uses a number of loops different from the fixed training depth.
+
+LoopFormer results motivate a hypothesis; they do NOT establish that looped BCAT will work. Applying these ideas to BCAT is the proposed experiment.
+
+Proposed experiment / model variants
+------------------------------------
+Compare these variants:
+
+1. Original BCAT baseline.
+2. Fixed-depth looped BCAT: tests the effect of parameter sharing/recurrent computation alone.
+3. Variable-depth looped BCAT: tests whether the model can run at different loop counts at inference.
+4. Variable-depth looped BCAT with shortcut-consistency training: tests whether consistency training improves predictions at shorter computational budgets.
+
+The key comparison for isolating the contribution is fixed-depth looped BCAT versus variable-depth looped BCAT with shortcut consistency. Also compare each against the original BCAT baseline.
+
+Potential implementation direction
+----------------------------------
+- Preserve BCAT's block-causal attention mask.
+- Preserve the next-frame prediction task and autoregressive rollout over future frames.
+- Reuse a Transformer/BCAT block recurrently rather than assigning unique parameters to every layer.
+- Explore LoopFormer-style conditioning on normalized trajectory time t and step size Delta-t.
+- Train on full-length and shorter shortcut trajectories.
+- Add a consistency loss that aligns shorter-trajectory per-token logits or frame predictions with the full-trajectory result, using a stop-gradient target as in self-distillation.
+- Treat the exact integration details as research choices to validate, not settled facts.
+
+Evaluation plan
+---------------
+Evaluate:
+- Predictive accuracy using BCAT's relative L2 error over predicted future frames.
+- Long-horizon rollout error / error accumulation.
+- Inference latency or runtime at different loop counts.
+- Parameter count and, if feasible, memory use.
+- Accuracy-versus-compute tradeoff across inference depths.
+
+BCAT's relative L2 error is generally expressed as:
+  E_t = ||u_hat_t - u_t||_2 / (||u_t||_2 + epsilon)
+with error averaged over predicted future time steps. Lower is better. This is an aggregate field-level metric, not a guarantee that every grid point is within that percentage.
+
+Important caveats and hypotheses
+-------------------------------
+- Parameter sharing reduces the number of unique parameters, but does not guarantee better accuracy or faster inference.
+- More loops may increase compute and latency.
+- Variable-depth inference is not automatically reliable merely because a model is looped; it needs to be trained/evaluated for different depths.
+- The research hypothesis is that recurrent refinement may improve parameter efficiency and permit adjustable compute without unacceptable loss of predictive accuracy.
+- Do not describe this hypothesis as an established result. The purpose of the project is to test it experimentally.
+- Keep separate the effects of parameter sharing, variable-depth inference, and shortcut-consistency training.
+
+Preferred explanation style
+---------------------------
+When helping me with this project, explain concepts clearly and accessibly while retaining the important technical details. Distinguish what BCAT and LoopFormer actually report from proposed ideas or hypotheses for my project. Avoid overstating expected results.
