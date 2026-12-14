@@ -16,9 +16,9 @@ Setting patch_size = N gives one token per frame; the block-causal mask then
 reduces to the ordinary causal mask, i.e. the one-token baseline.
 
 Run:
-    python ks_patch.py                # 4 layers, patch size 16
-    python ks_patch.py 8              # 8 layers, patch size 16
-    python ks_patch.py 4 128          # 4 layers, one token per frame (baseline)
+    python ks_baseline.py                # 4 layers, patch size 16
+    python ks_baseline.py 8              # 8 layers, patch size 16
+    python ks_baseline.py 4 128          # 4 layers, one token per frame (baseline)
 """
 
 import sys
@@ -58,7 +58,8 @@ class Config:
     # ---- training ----
     batch_size = 64
     lr = 3e-4
-    epochs = 20
+    max_epochs = 200     # safety cap
+    patience = 5         # stop after 5 epochs with no new best val loss
     device = "cuda" if torch.cuda.is_available() else "cpu"
     seed = 0
 
@@ -274,11 +275,13 @@ class KSPatchTransformer(nn.Module):
 # 5. Training
 # =============================================================================
 def train(model, train_loader, val_loader, cfg):
+    import copy
+    best_val, best_state, best_epoch, bad_epochs = float("inf"), None, 0, 0 
     """Train with MSE (teacher forcing). Returns lists of per-epoch train/val losses."""
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr)
     train_hist, val_hist = [], []
 
-    for epoch in range(cfg.epochs):
+    for epoch in range(cfg.max_epochs):
         t0 = time.time()
 
         model.train()
@@ -304,8 +307,19 @@ def train(model, train_loader, val_loader, cfg):
 
         train_hist.append(train_loss)
         val_hist.append(val_loss)
-        print(f"epoch {epoch + 1:3d}/{cfg.epochs} | train {train_loss:.3e} | "
+        print(f"epoch {epoch + 1:3d}/{cfg.max_epochs} | train {train_loss:.3e} | "
               f"val {val_loss:.3e} | {time.time() - t0:.1f}s")
+        if val_loss < best_val:
+            best_val, best_epoch, bad_epochs = val_loss, epoch + 1, 0
+            best_state = copy.deepcopy(model.state_dict())     # snapshot of the best weights
+        else:
+            bad_epochs += 1
+        if bad_epochs >= cfg.patience:
+            print(f"early stop at epoch {epoch + 1}; best epoch {best_epoch} (val {best_val:.3e})")
+            break
+
+    model.load_state_dict(best_state)                          # return the best network
+    
 
     return train_hist, val_hist
 
@@ -358,7 +372,7 @@ if __name__ == "__main__":
 
     data_dt = cfg.h * cfg.save_every
     P = cfg.N // cfg.patch_size
-    tag = f"ks_p{cfg.patch_size}_L{cfg.n_layers}"
+    tag = f"ks_es_p{cfg.patch_size}_L{cfg.n_layers}"
     print(f"run: {tag}, L_domain = {cfg.L_domain:.2f}, N = {cfg.N}, data dt = {data_dt}")
     print(f"patch size {cfg.patch_size} -> {P} tokens per frame, "
           f"{cfg.seq_len} frames -> {cfg.seq_len * P} tokens per window")

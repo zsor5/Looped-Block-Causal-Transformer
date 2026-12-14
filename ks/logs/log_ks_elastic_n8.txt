@@ -1,0 +1,35 @@
+run: ks_looped_elastic_p16_n8, L_domain = 100.53, N = 128, data dt = 0.5
+patch size 16 -> 8 tokens per frame, 16 frames -> 128 tokens per window
+one shared block, elastic depth, max 8 loops
+data generated in 4.0s, train shape (20000, 128)
+parameters: 205,520
+epoch   1/20 | train 1.189e-01 | val 1.524e-02 | 129.9s
+epoch   2/20 | train 1.730e-02 | val 3.802e-02 | 126.4s
+epoch   3/20 | train 1.120e-02 | val 1.261e-02 | 135.2s
+epoch   4/20 | train 7.885e-03 | val 4.538e-03 | 126.1s
+epoch   5/20 | train 4.903e-03 | val 3.316e-03 | 136.0s
+epoch   6/20 | train 3.641e-03 | val 2.443e-03 | 138.8s
+epoch   7/20 | train 3.751e-03 | val 2.453e-03 | 139.2s
+epoch   8/20 | train 3.755e-03 | val 2.870e-03 | 124.2s
+epoch   9/20 | train 2.440e-03 | val 1.267e-02 | 130.0s
+epoch  10/20 | train 2.807e-03 | val 1.409e-03 | 131.0s
+epoch  11/20 | train 2.032e-03 | val 1.328e-03 | 126.2s
+epoch  12/20 | train 1.724e-03 | val 1.084e-03 | 136.5s
+epoch  13/20 | train 1.501e-03 | val 9.851e-04 | 131.3s
+epoch  14/20 | train 3.187e-03 | val 5.748e-03 | 128.2s
+epoch  15/20 | train 2.661e-03 | val 1.775e-03 | 123.7s
+epoch  16/20 | train 1.063e-03 | val 7.918e-04 | 127.2s
+epoch  17/20 | train 9.094e-04 | val 1.282e-03 | 120.9s
+epoch  18/20 | train 1.556e-03 | val 2.147e-03 | 129.6s
+epoch  19/20 | train 1.070e-03 | val 7.581e-04 | 120.1s
+epoch  20/20 | train 2.335e-03 | val 7.122e-04 | 121.8s
+training time: 2583.2s
+reference, copy last frame: 1.2588e-01
+
+trained with 8 loops; tested at:
+loops | rel L2 (all positions) | rel L2 (last position) | ms per batch
+    1 |             4.5066e-02 |             4.5477e-02 |         29.6
+    2 |             3.3400e-02 |             3.1816e-02 |         58.9
+    4 |             2.7628e-02 |             2.6394e-02 |        115.6
+    6 |             2.5934e-02 |             2.5436e-02 |        172.5
+    8 |             2.6401e-02 |             2.6224e-02 |        212.8

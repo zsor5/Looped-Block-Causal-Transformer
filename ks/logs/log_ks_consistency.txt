@@ -1,0 +1,35 @@
+run: ks_loopformer_p16_n8, L_domain = 100.53, N = 128, data dt = 0.5
+patch size 16 -> 8 tokens per frame, 16 frames -> 128 tokens per window
+loss: LoopFormer, L = L_L + 0.1 * L_S + 0.1 * L_cons, full depth 8, shortcut S in [1, 7]
+data generated in 4.0s, train shape (20000, 128)
+parameters: 205,520
+epoch   1/20 | train 9.394e-02 (L_L 6.913e-02, L_S 1.574e-01, L_cons 9.075e-02) | val 7.023e-03 | 211.0s
+epoch   2/20 | train 9.446e-03 (L_L 4.547e-03, L_S 2.637e-02, L_cons 2.262e-02) | val 3.461e-03 | 212.8s
+epoch   3/20 | train 4.935e-03 (L_L 2.646e-03, L_S 1.247e-02, L_cons 1.042e-02) | val 2.230e-03 | 213.1s
+epoch   4/20 | train 3.354e-03 (L_L 1.941e-03, L_S 7.759e-03, L_cons 6.374e-03) | val 1.594e-03 | 200.8s
+epoch   5/20 | train 2.675e-03 (L_L 1.507e-03, L_S 6.365e-03, L_cons 5.319e-03) | val 1.391e-03 | 226.0s
+epoch   6/20 | train 2.049e-03 (L_L 1.258e-03, L_S 4.411e-03, L_cons 3.495e-03) | val 1.117e-03 | 248.6s
+epoch   7/20 | train 1.833e-03 (L_L 1.084e-03, L_S 4.108e-03, L_cons 3.380e-03) | val 1.048e-03 | 264.8s
+epoch   8/20 | train 1.521e-03 (L_L 9.374e-04, L_S 3.233e-03, L_cons 2.606e-03) | val 8.218e-04 | 288.9s
+epoch   9/20 | train 1.372e-03 (L_L 8.297e-04, L_S 2.979e-03, L_cons 2.448e-03) | val 7.432e-04 | 414.4s
+epoch  10/20 | train 1.215e-03 (L_L 7.750e-04, L_S 2.461e-03, L_cons 1.944e-03) | val 7.556e-04 | 544.7s
+epoch  11/20 | train 1.042e-03 (L_L 6.742e-04, L_S 2.073e-03, L_cons 1.607e-03) | val 5.618e-04 | 400.0s
+epoch  12/20 | train 9.702e-04 (L_L 6.208e-04, L_S 1.959e-03, L_cons 1.535e-03) | val 6.414e-04 | 281.9s
+epoch  13/20 | train 8.585e-04 (L_L 5.715e-04, L_S 1.629e-03, L_cons 1.241e-03) | val 5.214e-04 | 260.1s
+epoch  14/20 | train 8.239e-04 (L_L 5.441e-04, L_S 1.580e-03, L_cons 1.217e-03) | val 4.554e-04 | 250.6s
+epoch  15/20 | train 7.541e-04 (L_L 4.957e-04, L_S 1.453e-03, L_cons 1.132e-03) | val 4.105e-04 | 239.5s
+epoch  16/20 | train 7.250e-04 (L_L 4.710e-04, L_S 1.426e-03, L_cons 1.113e-03) | val 4.097e-04 | 239.4s
+epoch  17/20 | train 6.213e-04 (L_L 4.173e-04, L_S 1.166e-03, L_cons 8.734e-04) | val 3.850e-04 | 239.7s
+epoch  18/20 | train 6.259e-04 (L_L 4.324e-04, L_S 1.108e-03, L_cons 8.266e-04) | val 3.431e-04 | 239.7s
+epoch  19/20 | train 5.532e-04 (L_L 3.768e-04, L_S 1.012e-03, L_cons 7.524e-04) | val 3.351e-04 | 241.0s
+epoch  20/20 | train 5.421e-04 (L_L 3.635e-04, L_S 1.014e-03, L_cons 7.718e-04) | val 4.454e-04 | 245.2s
+training time: 5463.2s
+reference, copy last frame: 1.2588e-01
+
+trained with the LoopFormer loss (L = 8 loops); tested at:
+loops | rel L2 (all positions) | rel L2 (last position) | ms per batch
+    1 |             5.5982e-02 |             5.6060e-02 |         35.3
+    2 |             3.3238e-02 |             3.2265e-02 |         56.9
+    4 |             2.3453e-02 |             2.2135e-02 |        116.2
+    6 |             2.0801e-02 |             1.9501e-02 |        195.4
+    8 |             2.0952e-02 |             2.0299e-02 |        245.5

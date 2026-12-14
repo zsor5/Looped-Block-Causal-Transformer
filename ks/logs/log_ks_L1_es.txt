@@ -1,0 +1,67 @@
+run: ks_es_p16_L1, L_domain = 100.53, N = 128, data dt = 0.5
+patch size 16 -> 8 tokens per frame, 16 frames -> 128 tokens per window
+data generated in 4.0s, train shape (20000, 128)
+parameters: 205,520
+epoch   1/200 | train 1.148e-01 | val 1.121e-02 | 29.5s
+epoch   2/200 | train 6.739e-03 | val 3.959e-03 | 30.5s
+epoch   3/200 | train 2.836e-03 | val 2.073e-03 | 36.1s
+epoch   4/200 | train 1.733e-03 | val 1.444e-03 | 31.4s
+epoch   5/200 | train 1.293e-03 | val 1.235e-03 | 28.9s
+epoch   6/200 | train 1.054e-03 | val 9.411e-04 | 29.2s
+epoch   7/200 | train 9.001e-04 | val 8.910e-04 | 29.1s
+epoch   8/200 | train 7.908e-04 | val 7.256e-04 | 29.0s
+epoch   9/200 | train 7.023e-04 | val 6.578e-04 | 32.1s
+epoch  10/200 | train 6.382e-04 | val 6.350e-04 | 34.9s
+epoch  11/200 | train 5.960e-04 | val 6.018e-04 | 32.4s
+epoch  12/200 | train 5.340e-04 | val 5.175e-04 | 53.7s
+epoch  13/200 | train 5.066e-04 | val 4.936e-04 | 52.9s
+epoch  14/200 | train 4.769e-04 | val 4.825e-04 | 52.4s
+epoch  15/200 | train 4.398e-04 | val 4.795e-04 | 52.6s
+epoch  16/200 | train 4.207e-04 | val 4.013e-04 | 50.7s
+epoch  17/200 | train 3.990e-04 | val 3.749e-04 | 44.0s
+epoch  18/200 | train 3.783e-04 | val 3.591e-04 | 37.7s
+epoch  19/200 | train 3.641e-04 | val 4.421e-04 | 36.7s
+epoch  20/200 | train 3.428e-04 | val 3.946e-04 | 34.2s
+epoch  21/200 | train 3.296e-04 | val 3.352e-04 | 35.4s
+epoch  22/200 | train 3.153e-04 | val 2.925e-04 | 35.6s
+epoch  23/200 | train 3.043e-04 | val 2.997e-04 | 36.2s
+epoch  24/200 | train 2.928e-04 | val 2.755e-04 | 35.0s
+epoch  25/200 | train 2.788e-04 | val 3.052e-04 | 34.2s
+epoch  26/200 | train 2.715e-04 | val 2.816e-04 | 33.9s
+epoch  27/200 | train 2.610e-04 | val 2.729e-04 | 34.2s
+epoch  28/200 | train 2.538e-04 | val 2.359e-04 | 34.4s
+epoch  29/200 | train 2.439e-04 | val 2.510e-04 | 33.6s
+epoch  30/200 | train 2.359e-04 | val 2.282e-04 | 33.8s
+epoch  31/200 | train 2.314e-04 | val 2.436e-04 | 33.8s
+epoch  32/200 | train 2.240e-04 | val 2.102e-04 | 33.6s
+epoch  33/200 | train 2.183e-04 | val 2.187e-04 | 34.1s
+epoch  34/200 | train 2.135e-04 | val 2.402e-04 | 34.1s
+epoch  35/200 | train 2.072e-04 | val 2.146e-04 | 33.8s
+epoch  36/200 | train 2.003e-04 | val 1.994e-04 | 33.7s
+epoch  37/200 | train 1.984e-04 | val 2.051e-04 | 34.4s
+epoch  38/200 | train 1.926e-04 | val 2.149e-04 | 33.7s
+epoch  39/200 | train 1.903e-04 | val 2.335e-04 | 33.8s
+epoch  40/200 | train 1.829e-04 | val 1.936e-04 | 34.4s
+epoch  41/200 | train 1.786e-04 | val 1.839e-04 | 33.6s
+epoch  42/200 | train 1.762e-04 | val 1.970e-04 | 33.9s
+epoch  43/200 | train 1.720e-04 | val 1.671e-04 | 34.0s
+epoch  44/200 | train 1.708e-04 | val 1.676e-04 | 37.2s
+epoch  45/200 | train 1.647e-04 | val 1.778e-04 | 38.5s
+epoch  46/200 | train 1.613e-04 | val 1.645e-04 | 37.1s
+epoch  47/200 | train 1.585e-04 | val 1.497e-04 | 37.8s
+epoch  48/200 | train 1.568e-04 | val 1.650e-04 | 37.3s
+epoch  49/200 | train 1.533e-04 | val 1.636e-04 | 37.5s
+epoch  50/200 | train 1.493e-04 | val 1.434e-04 | 38.8s
+epoch  51/200 | train 1.445e-04 | val 1.512e-04 | 39.0s
+epoch  52/200 | train 1.416e-04 | val 1.417e-04 | 39.4s
+epoch  53/200 | train 1.400e-04 | val 1.342e-04 | 41.6s
+epoch  54/200 | train 1.383e-04 | val 1.384e-04 | 36.7s
+epoch  55/200 | train 1.348e-04 | val 1.539e-04 | 37.8s
+epoch  56/200 | train 1.316e-04 | val 1.415e-04 | 37.9s
+epoch  57/200 | train 1.321e-04 | val 1.377e-04 | 37.2s
+epoch  58/200 | train 1.274e-04 | val 1.405e-04 | 37.2s
+early stop at epoch 58; best epoch 53 (val 1.342e-04)
+training time: 2117.6s
+reference, copy last frame:                 1.2588e-01
+test one-step relative L2 (all positions):  1.0867e-02
+test one-step relative L2 (last position): 9.7423e-03
